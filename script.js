@@ -153,8 +153,8 @@ function openModal(i) {
     document.getElementById('modalTitle').textContent = p.title;
     document.getElementById('modalDesc').textContent = p.details;
     document.getElementById('modalThumb').innerHTML = `
-        <a href="${p.img}" target="_blank">
-            <img src="${p.img}" alt="${p.title}" loading="lazy" decoding="async"/>
+        <a href="${p.img[0]}" target="_blank" rel="noopener" aria-label="${p.title} 전체 화면 이미지 새 창으로 보기">
+            <img src="${p.thumb || p.img[0]}" alt="${p.title} 화면" width="1200" height="675" decoding="async"/>
         </a>
     `;
     document.getElementById('modalTags').innerHTML =

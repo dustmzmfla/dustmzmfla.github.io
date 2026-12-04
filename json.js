@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="proj-thumb">
                 <div class="proj-num">${String(realIndex + 1).padStart(3, '0')}</div>
                 <div class="proj-thumb-inner">
-                    <img src="${project.img}" alt="${project.title}" loading="lazy" decoding="async"/>
+                    <img src="${project.thumb || project.img[0]}" alt="${project.title} 화면" width="1200" height="675" loading="lazy" decoding="async"/>
                 </div>
             </div>
             <div class="proj-body">
@@ -305,7 +305,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const expItem = document.createElement('div');
             expItem.className = 'exp-item reveal';
             expItem.dataset.delay = index % 4;
-            const currentText = index === 0 ? `<div class="exp-current">재직중</div>` : '';
+            // 종료일이 없는 경력(예: "2026.07 ~")만 재직중으로 표시
+            const currentText = /~\s*$/.test(item.year) ? `<div class="exp-current">재직중</div>` : '';
             let companyKey = '';
             switch(item.company) {
                 case 'ADDWARD':
@@ -322,6 +323,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 case '프리랜서':
                     companyKey = 'FREE1';
+                    break;
+
+                case '신한투자증권':
+                    companyKey = 'SHINHAN';
                     break;
 
             }
