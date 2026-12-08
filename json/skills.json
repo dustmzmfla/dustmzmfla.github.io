@@ -15,7 +15,12 @@
             "Swiper.js",
             "jQuery",
             "PHP",
-            "Liquid"
+            "Liquid",
+            "Flutter",
+            "Dart",
+            "Java",
+            "Spring Boot",
+            "PostgreSQL"
         ]
     },
     {
@@ -33,7 +38,12 @@
             "IMWEB",
             "WIX",
             "Adobe XD",
-            "Photoshop"
+            "Photoshop",
+            "Claude Code (AI 바이브 코딩)",
+            "Docker",
+            "AWS",
+            "GitHub Actions",
+            "Cloudflare"
         ]
     }
 ]
